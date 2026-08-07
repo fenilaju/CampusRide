@@ -1,4 +1,5 @@
 import { Bus, MapPinned, Clock3, Bell } from "lucide-react";
+import LiveMap from "../../components/map/LiveMap";
 
 function StudentDashboard() {
   return (
@@ -46,6 +47,14 @@ function StudentDashboard() {
             Bus is approaching your stop.
           </p>
         </div>
+       <div className="max-w-6xl mx-auto p-8">
+  <h2 className="text-2xl font-bold mb-5">
+    Live Bus Location
+  </h2>
+
+  <LiveMap />
+
+</div>
 
       </div>
 
