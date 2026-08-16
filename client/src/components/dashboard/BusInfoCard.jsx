@@ -1,35 +1,31 @@
-function BusInfoCard() {
+function BusInfoCard({ bus }) {
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6">
-
-      <h2 className="text-2xl font-bold mb-4">
-        Today's Bus
+    <div className="h-fit rounded-2xl bg-white p-6 shadow-md">
+      <h2 className="mb-5 text-2xl font-bold">
+        Live Bus Details
       </h2>
 
-      <div className="space-y-3">
-
+      <div className="space-y-4 text-lg">
         <p>
-          🚌 <strong>Bus :</strong> MCE-01
-        </p>
-
-        <p>
-          📍 <strong>Current Stop :</strong> Town Junction
+          🚌 <strong>Bus :</strong>{" "}
+          {bus?.busNumber || "N/A"}
         </p>
 
         <p>
-          ➡ <strong>Next Stop :</strong> Railway Station
+          📍 <strong>Current Stop :</strong>{" "}
+          {bus?.stop || "N/A"}
         </p>
 
         <p>
-          ⏱ <strong>ETA :</strong> 6 Minutes
+          ⏱ <strong>ETA :</strong>{" "}
+          {bus?.eta || "N/A"}
         </p>
 
-        <p className="text-green-600 font-semibold">
-          🟢 On Time
+        <p>
+          🟢 <strong>Status :</strong>{" "}
+          {bus?.status || "N/A"}
         </p>
-
       </div>
-
     </div>
   );
 }

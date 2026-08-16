@@ -1,8 +1,42 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { loginUser } from "../../services/auth";
+import { useAuth } from "../../context/AuthContext";
 import { Eye, EyeOff, Bus } from "lucide-react";
 
 function LoginForm({ title }) {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+const { login } = useAuth();
+const handleLogin = async (e) => {
+  e.preventDefault();
+
+  const response = await loginUser(email, password);
+
+  
+
+  if (!response.success) {
+    alert(response.message);
+    return;
+  }
+
+  login({
+    token: response.token,
+    ...response.user,
+  });
+
+  if (response.user.role === "student") {
+    navigate("/student-dashboard");
+ } else if (response.user.role === "driver") {
+  navigate("/driver-dashboard");
+} else if (response.user.role === "admin") {
+  navigate("/admin-dashboard");
+} else {
+  navigate("/");
+}
+};
 
   return (
     <div className="min-h-screen bg-slate-100 flex">
@@ -47,18 +81,20 @@ function LoginForm({ title }) {
             Welcome back 👋
           </p>
 
-          <form className="mt-8 space-y-5">
+          <form onSubmit={handleLogin} className="mt-8 space-y-5">
 
             <div>
               <label className="block mb-2 font-medium">
                 Email
               </label>
 
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
-              />
+           <input
+  type="email"
+  placeholder="Enter your email"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  className="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
+/>
             </div>
 
             <div>
@@ -69,11 +105,13 @@ function LoginForm({ title }) {
 
               <div className="relative">
 
-                <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  className="w-full border rounded-lg px-4 py-3 pr-12 focus:ring-2 focus:ring-blue-500 outline-none"
-                />
+               <input
+  type={showPassword ? "text" : "password"}
+  placeholder="Enter your password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  className="w-full border rounded-lg px-4 py-3 pr-12 focus:ring-2 focus:ring-blue-500 outline-none"
+/>
 
                 <button
                   type="button"
