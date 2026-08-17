@@ -10,7 +10,7 @@
   "dependencies": {
     "bcryptjs": "...",
     "cors": "...",
-    "dotenv": "...",
+    "dotenv": "file:...",
     "express": "...",
     "jsonwebtoken": "...",
     "mongoose": "..."
