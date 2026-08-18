@@ -1,3 +1,6 @@
 node_modules/
 .env
 dist/
+
+server/node_modules/
+client/node_modules/
