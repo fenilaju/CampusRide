@@ -7,6 +7,7 @@ import {
   CircleCheck,
   X,
 } from "lucide-react";
+import API_URL from "../../utils/api";
 
 function UserManagement() {
   const [users, setUsers] = useState([]);
@@ -53,8 +54,8 @@ function UserManagement() {
     try {
       const url =
         roleFilter === "all"
-          ? "http://localhost:5000/api/users"
-          : `http://localhost:5000/api/users?role=${roleFilter}`;
+          ? `${API_URL}/users`
+          : `${API_URL}/users?role=${roleFilter}`;
 
       const response = await fetch(url);
       const data = await response.json();
@@ -73,9 +74,7 @@ function UserManagement() {
     setRoutesLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/routes"
-      );
+      const response = await fetch(`${API_URL}/routes`);
 
       const data = await response.json();
 
@@ -122,25 +121,20 @@ function UserManagement() {
     }
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/users/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: newName.trim(),
-            email: newEmail.trim(),
-            password: newPassword,
-            role: newRole,
-            assignedRoute:
-              newRole === "student"
-                ? newAssignedRoute
-                : null,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/users/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: newName.trim(),
+          email: newEmail.trim(),
+          password: newPassword,
+          role: newRole,
+          assignedRoute:
+            newRole === "student" ? newAssignedRoute : null,
+        }),
+      });
 
       const data = await response.json();
 
@@ -150,9 +144,7 @@ function UserManagement() {
         resetForm();
         setShowAddUser(false);
       } else {
-        setError(
-          data.message || "Failed to create user."
-        );
+        setError(data.message || "Failed to create user.");
       }
     } catch (error) {
       console.error("Failed to create user:", error);
@@ -168,9 +160,7 @@ function UserManagement() {
     setEditRole(user.role || "student");
 
     setEditAssignedRoute(
-      user.assignedRoute?._id ||
-        user.assignedRoute ||
-        ""
+      user.assignedRoute?._id || user.assignedRoute || ""
     );
 
     setEditError("");
@@ -221,9 +211,7 @@ function UserManagement() {
         email: editEmail.trim(),
         role: editRole,
         assignedRoute:
-          editRole === "student"
-            ? editAssignedRoute
-            : null,
+          editRole === "student" ? editAssignedRoute : null,
       };
 
       if (editPassword.trim()) {
@@ -231,7 +219,7 @@ function UserManagement() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/users/${editingUser._id}`,
+        `${API_URL}/users/${editingUser._id}`,
         {
           method: "PUT",
           headers: {
@@ -247,9 +235,7 @@ function UserManagement() {
         await fetchUsers();
         closeEditUser();
       } else {
-        setEditError(
-          data.message || "Failed to update user."
-        );
+        setEditError(data.message || "Failed to update user.");
       }
     } catch (error) {
       console.error("Failed to update user:", error);
@@ -264,28 +250,21 @@ function UserManagement() {
     setIsDeleting(true);
 
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/users/${userId}`,
-        {
-          method: "DELETE",
-        }
-      );
+      const response = await fetch(`${API_URL}/users/${userId}`, {
+        method: "DELETE",
+      });
 
       const data = await response.json();
 
       if (data.success) {
         setUsers((currentUsers) =>
-          currentUsers.filter(
-            (user) => user._id !== userId
-          )
+          currentUsers.filter((user) => user._id !== userId)
         );
 
         setDeletingUser(null);
         setDeleteError("");
       } else {
-        setDeleteError(
-          data.message || "Failed to delete user."
-        );
+        setDeleteError(data.message || "Failed to delete user.");
       }
     } catch (error) {
       console.error("Failed to delete user:", error);
@@ -324,7 +303,6 @@ function UserManagement() {
 
   return (
     <div className="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
         <div>
           <h2 className="text-xl font-bold text-slate-800">
@@ -350,30 +328,25 @@ function UserManagement() {
       </div>
 
       <div className="p-6">
-        {/* Filters */}
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          {["all", "student", "driver", "admin"].map(
-            (role) => (
-              <button
-                key={role}
-                type="button"
-                onClick={() => setRoleFilter(role)}
-                className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                  roleFilter === role
-                    ? "bg-blue-600 text-white"
-                    : "border border-slate-200 text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                {role === "all"
-                  ? "All Users"
-                  : role.charAt(0).toUpperCase() +
-                    role.slice(1)}
-              </button>
-            )
-          )}
+          {["all", "student", "driver", "admin"].map((role) => (
+            <button
+              key={role}
+              type="button"
+              onClick={() => setRoleFilter(role)}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                roleFilter === role
+                  ? "bg-blue-600 text-white"
+                  : "border border-slate-200 text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              {role === "all"
+                ? "All Users"
+                : role.charAt(0).toUpperCase() + role.slice(1)}
+            </button>
+          ))}
         </div>
 
-        {/* Add User */}
         {showAddUser && (
           <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
             <div className="flex items-center justify-between">
@@ -403,9 +376,7 @@ function UserManagement() {
               <input
                 type="text"
                 value={newName}
-                onChange={(e) =>
-                  setNewName(e.target.value)
-                }
+                onChange={(e) => setNewName(e.target.value)}
                 placeholder="Full name"
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500"
               />
@@ -413,9 +384,7 @@ function UserManagement() {
               <input
                 type="email"
                 value={newEmail}
-                onChange={(e) =>
-                  setNewEmail(e.target.value)
-                }
+                onChange={(e) => setNewEmail(e.target.value)}
                 placeholder="Email address"
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500"
               />
@@ -423,9 +392,7 @@ function UserManagement() {
               <input
                 type="password"
                 value={newPassword}
-                onChange={(e) =>
-                  setNewPassword(e.target.value)
-                }
+                onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Password"
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500"
               />
@@ -443,25 +410,15 @@ function UserManagement() {
                 }}
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500"
               >
-                <option value="student">
-                  Student
-                </option>
-
-                <option value="driver">
-                  Driver
-                </option>
-
-                <option value="admin">
-                  Admin
-                </option>
+                <option value="student">Student</option>
+                <option value="driver">Driver</option>
+                <option value="admin">Admin</option>
               </select>
 
               {newRole === "student" && (
                 <select
                   value={newAssignedRoute}
-                  onChange={(e) =>
-                    setNewAssignedRoute(e.target.value)
-                  }
+                  onChange={(e) => setNewAssignedRoute(e.target.value)}
                   disabled={routesLoading}
                   className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 disabled:bg-slate-100"
                 >
@@ -472,12 +429,8 @@ function UserManagement() {
                   </option>
 
                   {routes.map((route) => (
-                    <option
-                      key={route._id}
-                      value={route._id}
-                    >
-                      {route.routeNumber} -{" "}
-                      {route.routeName}
+                    <option key={route._id} value={route._id}>
+                      {route.routeNumber} - {route.routeName}
                     </option>
                   ))}
                 </select>
@@ -502,7 +455,6 @@ function UserManagement() {
           </div>
         )}
 
-        {/* Users */}
         {loading ? (
           <div className="py-10 text-center text-sm text-slate-500">
             Loading users...
@@ -587,9 +539,7 @@ function UserManagement() {
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() =>
-                            openEditUser(user)
-                          }
+                          onClick={() => openEditUser(user)}
                           className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-blue-50 hover:text-blue-600"
                         >
                           <Pencil className="h-4 w-4" />
@@ -617,7 +567,6 @@ function UserManagement() {
         )}
       </div>
 
-      {/* Edit User Modal */}
       {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 px-4">
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
@@ -651,9 +600,7 @@ function UserManagement() {
                 <input
                   type="text"
                   value={editName}
-                  onChange={(e) =>
-                    setEditName(e.target.value)
-                  }
+                  onChange={(e) => setEditName(e.target.value)}
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
                 />
               </div>
@@ -666,9 +613,7 @@ function UserManagement() {
                 <input
                   type="email"
                   value={editEmail}
-                  onChange={(e) =>
-                    setEditEmail(e.target.value)
-                  }
+                  onChange={(e) => setEditEmail(e.target.value)}
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
                 />
               </div>
@@ -681,9 +626,7 @@ function UserManagement() {
                 <input
                   type="password"
                   value={editPassword}
-                  onChange={(e) =>
-                    setEditPassword(e.target.value)
-                  }
+                  onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Leave blank to keep current password"
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
                 />
@@ -707,17 +650,9 @@ function UserManagement() {
                   }}
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
                 >
-                  <option value="student">
-                    Student
-                  </option>
-
-                  <option value="driver">
-                    Driver
-                  </option>
-
-                  <option value="admin">
-                    Admin
-                  </option>
+                  <option value="student">Student</option>
+                  <option value="driver">Driver</option>
+                  <option value="admin">Admin</option>
                 </select>
               </div>
 
@@ -730,9 +665,7 @@ function UserManagement() {
                   <select
                     value={editAssignedRoute}
                     onChange={(e) =>
-                      setEditAssignedRoute(
-                        e.target.value
-                      )
+                      setEditAssignedRoute(e.target.value)
                     }
                     disabled={routesLoading}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500 disabled:bg-slate-100"
@@ -744,12 +677,8 @@ function UserManagement() {
                     </option>
 
                     {routes.map((route) => (
-                      <option
-                        key={route._id}
-                        value={route._id}
-                      >
-                        {route.routeNumber} -{" "}
-                        {route.routeName}
+                      <option key={route._id} value={route._id}>
+                        {route.routeNumber} - {route.routeName}
                       </option>
                     ))}
                   </select>
@@ -779,16 +708,13 @@ function UserManagement() {
                 onClick={handleUpdateUser}
                 className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isUpdating
-                  ? "Saving..."
-                  : "Save Changes"}
+                {isUpdating ? "Saving..." : "Save Changes"}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
       {deletingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 px-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
@@ -835,15 +761,11 @@ function UserManagement() {
                 type="button"
                 disabled={isDeleting}
                 onClick={() =>
-                  handleDeleteUser(
-                    deletingUser._id
-                  )
+                  handleDeleteUser(deletingUser._id)
                 }
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isDeleting
-                  ? "Deleting..."
-                  : "Delete User"}
+                {isDeleting ? "Deleting..." : "Delete User"}
               </button>
             </div>
           </div>

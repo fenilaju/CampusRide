@@ -9,6 +9,8 @@ import {
   X,
 } from "lucide-react";
 
+const API_BASE_URL = "https://cambusride.onrender.com/api";
+
 function RouteManagement() {
   const [routes, setRoutes] = useState([]);
   const [editingRoute, setEditingRoute] = useState(null);
@@ -35,7 +37,7 @@ function RouteManagement() {
   const fetchRoutes = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/routes"
+        `${API_BASE_URL}/routes`
       );
 
       const data = await response.json();
@@ -54,7 +56,7 @@ function RouteManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/routes/${routeId}`,
+        `${API_BASE_URL}/routes/${routeId}`,
         {
           method: "DELETE",
         }
@@ -240,7 +242,7 @@ function RouteManagement() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/routes",
+        `${API_BASE_URL}/routes`,
         {
           method: "POST",
           headers: {
@@ -301,7 +303,7 @@ function RouteManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/routes/${editingRoute._id}`,
+        `${API_BASE_URL}/routes/${editingRoute._id}`,
         {
           method: "PUT",
           headers: {

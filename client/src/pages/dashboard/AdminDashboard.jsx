@@ -3,6 +3,7 @@ import StatCard from "../../components/dashboard/StatCard";
 import BusManagement from "../../components/admin/BusManagement";
 import RouteManagement from "../../components/admin/RouteManagement";
 import UserManagement from "../../components/admin/UserManagement";
+import API_BASE_URL from "../../api";
 
 function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -17,19 +18,19 @@ function AdminDashboard() {
     const fetchStats = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/users/stats"
+          `${API_BASE_URL}/api/users/stats`
         );
 
         const data = await response.json();
 
         const busResponse = await fetch(
-          "http://localhost:5000/api/buses/stats"
+          `${API_BASE_URL}/api/buses/stats`
         );
 
         const busData = await busResponse.json();
 
         const routeResponse = await fetch(
-          "http://localhost:5000/api/routes/stats"
+          `${API_BASE_URL}/api/routes/stats`
         );
 
         const routeData = await routeResponse.json();
