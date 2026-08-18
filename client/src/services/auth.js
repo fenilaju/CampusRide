@@ -17,6 +17,8 @@ export const loginUser = async (email, password) => {
 
     return data;
   } catch (error) {
+    console.error("Login connection error:", error);
+
     return {
       success: false,
       message: "Unable to connect to CampusRide server",
